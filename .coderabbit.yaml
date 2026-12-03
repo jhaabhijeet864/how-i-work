@@ -35,3 +35,19 @@ reviews:
     - path: ".github/**"
       instructions: |
         Check workflow YAML syntax, least-privilege permissions, and ensure CI continues validating required governance files, single-skill rules, and Markdown links.
+
+    - path: "bin/**"
+      instructions: |
+        Keep the CLI entry point thin: argument parsing and dispatch only. Reject unknown options with a pointer to `help`, return explicit exit codes (0 success, 1 failure), and never print usage errors to stdout.
+
+    - path: "lib/**"
+      instructions: |
+        The installer must stay dependency-free (Node built-ins only) and preserve its safety rules:
+        1. Never overwrite existing entrypoint files (AGENTS.md, CLAUDE.md, GEMINI.md, .clinerules).
+        2. Never overwrite an existing skill install without `force` (use `update` to re-sync).
+        3. Rewrite only relative links that cannot resolve in the target; pin them to the installed version's GitHub tag; leave fenced code blocks byte-identical.
+        Any change here requires `npm test` to pass.
+
+    - path: "test/**"
+      instructions: |
+        Tests use the built-in `node:test` runner with zero dependencies. Cover the safety rules (overwrite protection, entrypoint protection, link pinning, dry-run) rather than happy paths alone.

@@ -12,3 +12,8 @@ Thumbs.db
 .env
 .env.*
 *.log
+
+# Node / packaging artifacts (npm CLI + release zip)
+node_modules/
+*.tgz
+dist/

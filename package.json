@@ -1,0 +1,58 @@
+{
+  "name": "how-i-work",
+  "version": "0.1.0",
+  "description": "Install Abhijeet Jha's how-i-work Agent Skill into any AI coding agent: model-agnostic workflow gates, anti-slop UI standards, and two-step verification.",
+  "keywords": [
+    "agent-skill",
+    "ai-agents",
+    "claude",
+    "gemini",
+    "antigravity",
+    "cline",
+    "opencode",
+    "coding-agents",
+    "workflow",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "Abhijeet Jha",
+  "homepage": "https://github.com/jhaabhijeet864/how-i-work#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jhaabhijeet864/how-i-work.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jhaabhijeet864/how-i-work/issues"
+  },
+  "type": "module",
+  "bin": {
+    "how-i-work": "bin/how-i-work.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    ".agents/",
+    "methodology/",
+    "docs/",
+    "templates/",
+    "examples/",
+    "evaluations/",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".clinerules",
+    "README.md",
+    "CHANGELOG.md",
+    "CONTEXT.md",
+    "VERSIONING.md",
+    "TESTING_STANDARDS.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "prepublishOnly": "node --test"
+  }
+}

@@ -23,50 +23,107 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
           fetch-depth: 0
 
-      - name: Resolve tag name
+      - name: Resolve tag and previous tag
         id: meta
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TAG="${{ github.event.inputs.tag }}"
-          else
-            TAG="${GITHUB_REF_NAME}"
-          fi
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          PREV_TAG=$(git tag --merged "$TAG" --list "v*.*.*" --sort=-v:refname | grep -Fxv "$TAG" | head -n 1 || true)
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "prev_tag=${PREV_TAG}" >> "$GITHUB_OUTPUT"
 
-      - name: Extract changelog section if present
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Verify tag matches package.json
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          VER="${TAG#v}"
+          PKG_VER="$(node -p "require('./package.json').version")"
+          if [ "$VER" != "$PKG_VER" ]; then
+            echo "Tag $TAG (version $VER) does not match package.json version $PKG_VER"
+            exit 1
+          fi
+
+      - name: Build skill zip
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          VER="${TAG#v}"
+          STAGE="${RUNNER_TEMP}/skill-zip"
+          node bin/how-i-work.js init "$STAGE" --force
+          (cd "$STAGE/.agents/skills" && zip -qr "$GITHUB_WORKSPACE/how-i-work-${VER}.zip" how-i-work)
+          echo "ZIP=how-i-work-${VER}.zip" >> "$GITHUB_ENV"
+          echo "Built how-i-work-${VER}.zip"
+
+      - name: Build structured release notes
         run: |
           python3 - <<'EOF'
           import os, pathlib, re
 
-          tag = os.environ["TAG"].lstrip("v")
+          tag = os.environ["TAG"]
+          prev_tag = os.environ.get("PREV_TAG", "").strip()
+          repo = os.environ["GITHUB_REPOSITORY"]
+          ver = tag.lstrip("v")
+
           changelog = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
-          pattern = re.compile(rf"^## \[{re.escape(tag)}\].*?\n([\s\S]*?)(?=^## \[|\Z)", re.MULTILINE)
+          pattern = re.compile(rf"^## \[{re.escape(ver)}\].*?\n([\s\S]*?)(?=^## \[|\Z)", re.MULTILINE)
           match = pattern.search(changelog)
 
           out = pathlib.Path("release-notes.md")
           if match and match.group(1).strip():
-              out.write_text(match.group(1).strip() + "\n", encoding="utf-8")
+              body = match.group(1).strip()
+              compare_url = (
+                  f"https://github.com/{repo}/compare/{prev_tag}...{tag}"
+                  if prev_tag
+                  else f"https://github.com/{repo}/commits/{tag}"
+              )
+              notes = (
+                  f"## Adopt\n\n"
+                  f"```bash\n"
+                  f"npx how-i-work@{ver} init\n"
+                  f"```\n\n"
+                  f"Or download `how-i-work-{ver}.zip` from the assets below and extract it into your project's `.agents/skills/` directory.\n\n"
+                  f"## What's Changed\n\n"
+                  f"{body}\n\n"
+                  f"**Full Changelog**: {compare_url}\n"
+              )
+              out.write_text(notes, encoding="utf-8")
           else:
               out.write_text("", encoding="utf-8")
           EOF
         env:
           TAG: ${{ steps.meta.outputs.tag }}
+          PREV_TAG: ${{ steps.meta.outputs.prev_tag }}
 
-      - name: Publish GitHub Release
+      - name: Create or update draft release, upload zip, and publish
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
         run: |
-          TAG="${{ steps.meta.outputs.tag }}"
-          if [ -s release-notes.md ]; then
-            gh release create "$TAG" \
-              --target "${{ github.sha }}" \
-              --title "$TAG" \
-              --notes-file release-notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            if [ -s release-notes.md ]; then
+              gh release edit "$TAG" --title "$TAG" --notes-file release-notes.md
+            fi
           else
-            gh release create "$TAG" \
-              --target "${{ github.sha }}" \
-              --title "$TAG" \
-              --generate-notes
+            if [ -s release-notes.md ]; then
+              gh release create "$TAG" \
+                --draft \
+                --target "${{ github.sha }}" \
+                --title "$TAG" \
+                --notes-file release-notes.md
+            else
+              gh release create "$TAG" \
+                --draft \
+                --target "${{ github.sha }}" \
+                --title "$TAG" \
+                --generate-notes
+            fi
           fi
+          gh release upload "$TAG" "$ZIP" --clobber
+          gh release edit "$TAG" --draft=false
