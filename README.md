@@ -28,7 +28,12 @@ It serves two audiences:
 
 ## Repository Navigation
 
-- [AGENTS.md](AGENTS.md) — Governance rules for AI agents maintaining this repository
+- [AGENTS.md](AGENTS.md) — Governance rules and model/runtime router
+- [CLAUDE.md](CLAUDE.md) — Claude-specific reasoning & execution cues
+- [GEMINI.md](GEMINI.md) — Antigravity/Gemini-specific workflow & tooling cues
+- [CONTEXT.md](CONTEXT.md) — Living architectural rationale, boundaries, and settled decisions
+- [VERSIONING.md](VERSIONING.md) — SemVer (`v0.x.y`), changelog promotion, and release checklist
+- [TESTING_STANDARDS.md](TESTING_STANDARDS.md) — CI gates, evaluations, and Two-Step Verification standard
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution workflow and PR guidelines
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Community standards and conduct expectations
 - [SECURITY.md](SECURITY.md) — Security and confidential-exposure reporting policy

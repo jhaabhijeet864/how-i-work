@@ -40,3 +40,5 @@ Read this file first for shared governance. Then read your model/runtime-specifi
 | **Starter templates & extraction records** | [templates/workflow-extraction-record.md](templates/workflow-extraction-record.md), [templates/agents-md-template.md](templates/agents-md-template.md), [templates/design-md-template.md](templates/design-md-template.md) |
 | **Behavioral gate evaluations** | [evaluations/README.md](evaluations/README.md) |
 | **CI, release & CodeRabbit configs** | [.github/workflows/ci.yml](.github/workflows/ci.yml), [.github/workflows/release.yml](.github/workflows/release.yml), [.coderabbit.yaml](.coderabbit.yaml) |
+| **Living context, versioning & testing** | [CONTEXT.md](CONTEXT.md), [VERSIONING.md](VERSIONING.md), [TESTING_STANDARDS.md](TESTING_STANDARDS.md) |
+| **License & repo hygiene configs** | [LICENSE](LICENSE), [.editorconfig](.editorconfig), [.gitattributes](.gitattributes), [.base64scanignore](.base64scanignore), [.markdownlint.json](.markdownlint.json) |

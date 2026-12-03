@@ -24,3 +24,7 @@ All notable changes to this repository will be documented in this file.
 - Populated sanitized structural examples under `examples/` (`agents-md-map-pattern.md`, `design-md-anti-slop-pattern.md`, `plan-open-questions-gate.md`).
 - Populated behavioral evaluation suite under `evaluations/behavioral-checks.md`.
 - Added starter templates (`templates/agents-md-template.md`, `templates/design-md-template.md`).
+- Added MIT `LICENSE` and repository hygiene/review configs (`.gitignore`, `.editorconfig`, `.gitattributes`, `.base64scanignore`, `.coderabbit.yaml`, `.markdownlint.json`).
+- Upgraded `AGENTS.md` as master governance hub with Model/Runtime Redirect and Quick Lookup tables, and added model-specific entrypoints (`CLAUDE.md`, `GEMINI.md`, `.clinerules`).
+- Added `CONTEXT.md`, `VERSIONING.md`, `TESTING_STANDARDS.md`, and `README.md` Star History section.
+- Expanded `.github/workflows/ci.yml` with PyYAML, redirect, LF line-ending, empty-link, and `markdownlint-cli2` checks.
