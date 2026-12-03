@@ -47,6 +47,14 @@ jobs:
               ".markdownlint.json",
               "methodology/README.md",
               ".agents/skills/how-i-work/SKILL.md",
+              "package.json",
+              "package-lock.json",
+              "bin/how-i-work.js",
+              "lib/cli.js",
+              "lib/install.js",
+              "lib/links.js",
+              "lib/paths.js",
+              "test/install.test.js",
           ]
           missing = [p for p in required if not pathlib.Path(p).is_file()]
           if missing:
@@ -77,6 +85,8 @@ jobs:
                   sys.exit(1)
 
           json.loads(pathlib.Path(".markdownlint.json").read_text(encoding="utf-8"))
+          json.loads(pathlib.Path("package.json").read_text(encoding="utf-8"))
+          json.loads(pathlib.Path("package-lock.json").read_text(encoding="utf-8"))
           for yml in [pathlib.Path(".coderabbit.yaml"), *pathlib.Path(".github").rglob("*.yml")]:
               yaml.safe_load(yml.read_text(encoding="utf-8"))
 
@@ -89,7 +99,7 @@ jobs:
           import pathlib, re, sys
 
           crlf = []
-          for ext in ("*.md", "*.yml", "*.yaml", "*.json", "*.sh"):
+          for ext in ("*.md", "*.yml", "*.yaml", "*.json", "*.sh", "*.js"):
               for p in pathlib.Path(".").rglob(ext):
                   if ".planning" in p.parts or ".git" in p.parts:
                       continue
@@ -134,3 +144,48 @@ jobs:
             **/*.md
             !.planning/**
             !.git/**
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run installer test suite
+        run: npm test
+
+      - name: Verify npm package contents
+        run: |
+          npm pack --dry-run --json > pack.json
+          python3 - <<'EOF'
+          import json, sys
+
+          report = json.load(open("pack.json"))[0]
+          files = {entry["path"] for entry in report["files"]}
+
+          required = [
+              "bin/how-i-work.js",
+              "lib/cli.js",
+              "lib/install.js",
+              "lib/links.js",
+              "lib/paths.js",
+              ".agents/skills/how-i-work/SKILL.md",
+          ]
+          missing = sorted(path for path in required if path not in files)
+          leaked = sorted(
+              path for path in files
+              if path.startswith(".planning/")
+              or path.startswith("test/")
+              or path.startswith(".github/")
+              or path == "package-lock.json"
+          )
+
+          if missing or leaked:
+              print(f"Missing from package: {missing}")
+              print(f"Must not ship: {leaked}")
+              sys.exit(1)
+
+          print(f"npm package contents OK ({len(files)} files, {report['size']} bytes packed).")
+          EOF

@@ -17,6 +17,7 @@ Instructions for AI agents maintaining or contributing to `how-i-work`.
 
 - Keep `SKILL.md` concise as a central router; place detailed methodology in `.agents/skills/how-i-work/references/*.md`.
 - Update [CHANGELOG.md](CHANGELOG.md) when meaningful changes are made.
+- Run `npm test` after changing `bin/` or `lib/`; the installer is verified by `test/install.test.js`, not by inspection.
 
 ## Model / Runtime Redirect
 
@@ -39,6 +40,7 @@ Read this file first for shared governance. Then read your model/runtime-specifi
 | **Sanitized real examples** | [examples/README.md](examples/README.md) |
 | **Starter templates & extraction records** | [templates/workflow-extraction-record.md](templates/workflow-extraction-record.md), [templates/agents-md-template.md](templates/agents-md-template.md), [templates/design-md-template.md](templates/design-md-template.md) |
 | **Behavioral gate evaluations** | [evaluations/README.md](evaluations/README.md) |
-| **CI, release & CodeRabbit configs** | [.github/workflows/ci.yml](.github/workflows/ci.yml), [.github/workflows/release.yml](.github/workflows/release.yml), [.coderabbit.yaml](.coderabbit.yaml) |
+| **CI, release & npm publish configs** | [.github/workflows/ci.yml](.github/workflows/ci.yml), [.github/workflows/release.yml](.github/workflows/release.yml), [.github/workflows/publish.yml](.github/workflows/publish.yml), [.coderabbit.yaml](.coderabbit.yaml) |
 | **Living context, versioning & testing** | [CONTEXT.md](CONTEXT.md), [VERSIONING.md](VERSIONING.md), [TESTING_STANDARDS.md](TESTING_STANDARDS.md) |
 | **License & repo hygiene configs** | [LICENSE](LICENSE), [.editorconfig](.editorconfig), [.gitattributes](.gitattributes), [.base64scanignore](.base64scanignore), [.markdownlint.json](.markdownlint.json) |
+| **npm installer CLI & its tests** | [package.json](package.json), [bin/how-i-work.js](bin/how-i-work.js), [lib/cli.js](lib/cli.js), [lib/install.js](lib/install.js), [test/install.test.js](test/install.test.js) |

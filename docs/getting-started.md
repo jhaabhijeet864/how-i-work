@@ -5,7 +5,7 @@ Welcome to **How I Work** — Abhijeet Jha's personal agentic workflow and metho
 ## Two Ways to Use It
 
 1. **Read as a Handbook:** Browse [methodology/README.md](../methodology/README.md) and the seven reference documents under [.agents/skills/how-i-work/references/](../.agents/skills/how-i-work/SKILL.md) to adopt these engineering gates and anti-slop rules manually.
-2. **Use as an Agent Skill:** Install `.agents/skills/how-i-work/` in your project or globally so your AI coding agent applies the workflow automatically or via `/how-i-work`.
+2. **Use as an Agent Skill:** Run `npx how-i-work@latest init` (add `--global` for every project, `--agent claude` for Claude Code, `--entrypoints` to also add `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`/`.clinerules`) so your AI coding agent applies the workflow automatically or via `/how-i-work`. See the [Adoption Guide](adoption-guide.md) for the release `.zip` and clone-and-copy alternatives.
 
 ## Core Workflow at a Glance
 

@@ -5,18 +5,28 @@ changelog:
     labels:
       - skip-changelog
   categories:
-    - title: Methodology & Skill
+    - title: Added
       labels:
+        - added
+        - enhancement
+        - feature
         - methodology
         - skill
-    - title: Documentation
+    - title: Changed
       labels:
+        - changed
+        - refactor
         - documentation
         - docs
+    - title: Fixed
+      labels:
+        - fixed
+        - bug
     - title: CI & Maintenance
       labels:
         - ci
         - maintenance
+        - chore
     - title: Other Changes
       labels:
         - "*"

@@ -35,5 +35,30 @@ Before creating a release tag (`vX.Y.Z`):
 
 When a `v*.*.*` tag is pushed (or `workflow_dispatch` is triggered):
 
-- [.github/workflows/release.yml](.github/workflows/release.yml) extracts the matching `## [X.Y.Z]` section from [CHANGELOG.md](CHANGELOG.md) as the GitHub Release body.
-- If no matching section exists in `CHANGELOG.md`, the workflow falls back to `gh release create --generate-notes`, categorized via [.github/release.yml](.github/release.yml) (`Methodology & Skill`, `Documentation`, `CI & Maintenance`, `Other Changes`).
+- [.github/workflows/release.yml](.github/workflows/release.yml) builds structured release notes containing:
+  1. **`## Adopt`** — Exact `npx how-i-work@<version> init` command plus a pointer to the attached `how-i-work-<version>.zip` asset.
+  2. **`## What's Changed`** — Extracted from the matching `## [X.Y.Z]` section in [CHANGELOG.md](CHANGELOG.md) (grouped under `### Added`, `### Changed`, `### Fixed`), or auto-generated via `gh release create --generate-notes` and [.github/release.yml](.github/release.yml) if no matching section exists.
+  3. **`**Full Changelog**`** — Automatic GitHub compare link from the previous `v*.*.*` tag (`compare/<prev_tag>...<tag>`, or `commits/<tag>` for the initial release).
+- [.github/workflows/release.yml](.github/workflows/release.yml) also builds `how-i-work-<version>.zip` by running the CLI's own `init` into a staging directory (so cross-repository links are normalized) and attaches it to the release.
+
+### npm Publishing (`.github/workflows/publish.yml`)
+
+The `how-i-work` npm package is versioned in lockstep with the repository: `package.json` `version` ↔ git tag `v<version>` ↔ `CHANGELOG.md` section `## <version>`.
+
+- **Automated:** pushing a `v*.*.*` tag runs [.github/workflows/publish.yml](.github/workflows/publish.yml), which checks out that tag, runs `npm ci` and `npm test`, asserts the tag matches `package.json`, then runs `npm publish --provenance --access public`.
+- **One-time setup:** add a repository secret named `NPM_TOKEN` containing an npm automation token with publish rights for the `how-i-work` package. Without it the workflow fails closed.
+- **Manual fallback** (also the path to use before the secret exists):
+
+```bash
+npm test
+npm publish --access public
+```
+
+- **Version consistency gate:** `publish.yml` fails if the pushed tag does not equal `v` + `package.json` `version`, so a stale version number cannot ship.
+
+### Release Note Writing Standard
+
+Every entry in [CHANGELOG.md](CHANGELOG.md) and tagged release notes should follow an impact-first style:
+
+- Group entries under **`Added`**, **`Changed`**, and **`Fixed`**.
+- Write each bullet as **`**Headline of what changed and why** — concrete details (affected files, rules, flags, or boundaries)`** rather than vague one-liners.

@@ -12,6 +12,8 @@ Every push and pull request targeting `main` runs [.github/workflows/ci.yml](.gi
 4. **YAML & JSON Validity:** Validates `.coderabbit.yaml`, `.github/**/*.yml`, and `.markdownlint.json`.
 5. **LF Line Endings:** Rejects `CRLF` (`\r\n`) in tracked `.md`, `.yml`, `.yaml`, `.json`, and `.sh` files.
 6. **Markdown Lint & Link Integrity:** Runs `markdownlint-cli2` (via `.markdownlint.json`) and verifies all relative Markdown links resolve with zero empty links.
+7. **Installer Test Suite:** Runs `npm ci` and `npm test` (`node --test`, `test/install.test.js`) covering install, version-pinned link rewriting, overwrite protection, entrypoint safety, `doctor`, `update`, and `--dry-run`.
+8. **npm Package Integrity:** Runs `npm pack --dry-run --json` and fails if the shipped tarball is missing the CLI/skill entry points or would leak `.planning/`, `test/`, `.github/`, or `package-lock.json`.
 
 ## 2. Behavioral Skill Evaluations
 
