@@ -9,6 +9,7 @@ This is a personal engineering knowledge repository, independent of Pathixo or a
 **How I Work** captures how Abhijeet Jha actually works with AI coding agents—turning real development habits, quality gates, and anti-slop rules into a reproducible engineering methodology.
 
 It serves two audiences:
+
 1. **Developers (Handbook Mode):** Read the methodology directly to understand how planning, repository investigation, debugging, anti-slop UI engineering, and two-step verification fit together.
 2. **AI Coding Agents (Agent Skill Mode):** Install ONE primary skill—[how-i-work](.agents/skills/how-i-work/SKILL.md) (invoked via `/how-i-work`)—which progressively loads only the reference docs relevant to the current task.
 

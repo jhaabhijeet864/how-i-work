@@ -11,21 +11,25 @@ Define the systematic workflow for tracking, reproducing, diagnosing, and fixing
 ## Methodology
 
 ### 1. Issue-First Tracking `[CONFIRMED]`
+
 - Always track bugs via GitHub issues.
 - If a bug is discovered during work without an existing issue: research it properly and create a GitHub issue first `[CONFIRMED]`.
 - If assigned an existing GitHub issue: start by **reproducing** the bug `[CONFIRMED]`.
 
 ### 2. Mandatory Diagnostics `[CONFIRMED]`
+
 - Reading relevant logs is mandatory `[CONFIRMED]`.
 - For UI or frontend bugs, inspecting live DOM, console, and network state via Chrome DevTools (`chrome-devtools-mcp`) is mandatory `[CONFIRMED]`.
 
 ### 3. Plan, Discuss & Root-Cause Evaluation `[CONFIRMED]` `[OBSERVED]`
+
 - After reproducing, create a `/plan` artifact detailing the observed root cause, potential fix options (if multiple exist), and downsides `[CONFIRMED]`.
 - Discuss the most effective approach with the user before editing code `[CONFIRMED]`.
 - **Fix Root Cause, Never Monkey-Patch:** Address the root cause once in shared core rather than patching callers `[OBSERVED]`.
 - **Human Evaluates Root-Cause Validity:** Never trust the agent alone to declare a fix "root-cause vs. band-aid"—the user evaluates this by reading the plan artifact `[CONFIRMED]`.
 
 ### 4. Feature Branch, Linked PR & Merge Conflicts `[CONFIRMED]`
+
 - Implement the fix on a **feature branch** and link the resulting PR to the GitHub issue `[CONFIRMED]`.
 - For merge conflicts: pull the specific branch/PR, inspect conflicts, create a plan artifact to resolve them cleanly, then apply and force-push `[CONFIRMED]`.
 

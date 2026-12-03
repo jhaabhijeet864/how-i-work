@@ -22,4 +22,4 @@ On enterprise or private projects where internal planning artifacts shouldn't cl
 ## Official Documentation
 
 Command names and flags can evolve across GSD Core releases. Always consult the official GSD Core documentation for version-sensitive commands:
-https://github.com/open-gsd/gsd-core
+<https://github.com/open-gsd/gsd-core>

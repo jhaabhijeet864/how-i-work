@@ -11,6 +11,7 @@ Define how unfamiliar or existing codebases, documentation maps, and repository 
 ## Methodology
 
 ### 1. Read the Master Map First `[CONFIRMED]` `[OBSERVED]`
+
 - Treat `AGENTS.md` as the authoritative **repository & docs map**.
 - Also check environment-specific instruction files (`GEMINI.md` for Antigravity, `CLAUDE.md` for Claude) and `RULES.md` `[CONFIRMED]`.
 - A well-structured `AGENTS.md` defines:
@@ -21,12 +22,14 @@ Define how unfamiliar or existing codebases, documentation maps, and repository 
   - Links to design, product, and architecture docs `[OBSERVED]`.
 
 ### 2. Inspect Core Docs & Contribution Rules `[CONFIRMED]`
+
 - Read `README.md`, `PRD`, `ARCHITECTURE.md`, `DESIGN.md`, and `TASKS.md` when present `[CONFIRMED]`.
 - On **open-source projects**, reading `CONTRIBUTING.md`, open issues, and open/closed PRs is mandatory to understand review standards and conventions `[CONFIRMED]`.
 - On **closed-source / enterprise projects**, reading internal `RULES.md` and instructions is mandatory `[CONFIRMED]`.
 - Re-read task-relevant docs whenever starting new work in that subsystem `[CONFIRMED]`.
 
 ### 3. Crisp Relay Back to the User `[CONFIRMED]`
+
 - After inspecting the codebase and documentation, give the user a concise, accurate summary of the architecture, constraints, and relevant files before proposing changes `[CONFIRMED]`.
 
 ## Procedure

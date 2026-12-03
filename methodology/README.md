@@ -11,6 +11,7 @@ Welcome to the human-readable **How I Work** handbook. While the [how-i-work Age
 ## Skill References (Agent-Facing)
 
 For the modular files loaded progressively by AI agents via `/how-i-work`, see:
+
 - [Engineering Principles](../.agents/skills/how-i-work/references/engineering-principles.md)
 - [Problem Solving](../.agents/skills/how-i-work/references/problem-solving.md)
 - [Project Understanding](../.agents/skills/how-i-work/references/project-understanding.md)
@@ -22,6 +23,7 @@ For the modular files loaded progressively by AI agents via `/how-i-work`, see:
 ## Evidence Classification Standard
 
 Every practice in this handbook is tracked with explicit evidence tags:
+
 - `[CONFIRMED]` — Explicitly stated by Abhijeet Jha during workflow extraction.
 - `[OBSERVED]` — Directly observed in real project `AGENTS.md` / `DESIGN.md` structures and tooling setups.
 - `[INFERRED]` / `[PROPOSED]` — Never promoted as personal methodology without explicit review and confirmation.

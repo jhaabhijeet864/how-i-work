@@ -11,25 +11,40 @@ permissions:
 
 jobs:
   validate-repo:
-    name: Validate Skill & Documentation
+    name: Validate Skill, Governance & Links
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check required files and single-skill rule
+      - name: Install PyYAML
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: Check governance files, single-skill rule, redirects & YAML
         run: |
           python3 - <<'EOF'
-          import pathlib, sys
+          import json, pathlib, re, sys, yaml
 
           required = [
               "README.md",
               "AGENTS.md",
+              "CLAUDE.md",
+              "GEMINI.md",
+              ".clinerules",
+              "CONTEXT.md",
+              "VERSIONING.md",
+              "TESTING_STANDARDS.md",
+              "LICENSE",
               "CHANGELOG.md",
               "CONTRIBUTING.md",
               "CODE_OF_CONDUCT.md",
               "SECURITY.md",
+              ".editorconfig",
+              ".gitattributes",
+              ".base64scanignore",
+              ".coderabbit.yaml",
+              ".markdownlint.json",
               "methodology/README.md",
               ".agents/skills/how-i-work/SKILL.md",
           ]
@@ -38,7 +53,7 @@ jobs:
               print(f"Missing required files: {missing}")
               sys.exit(1)
 
-          skills = list(pathlib.Path(".").rglob("SKILL.md"))
+          skills = [p for p in pathlib.Path(".").rglob("SKILL.md") if ".planning" not in p.parts]
           if len(skills) != 1 or skills[0].as_posix() != ".agents/skills/how-i-work/SKILL.md":
               print(f"Expected exactly 1 SKILL.md at .agents/skills/how-i-work/SKILL.md, found: {[s.as_posix() for s in skills]}")
               sys.exit(1)
@@ -47,39 +62,75 @@ jobs:
           if not (skill_text.startswith("---\n") or skill_text.startswith("---\r\n")):
               print("SKILL.md is missing YAML frontmatter.")
               sys.exit(1)
-          frontmatter = skill_text.split("---", 2)[1]
-          if "name: how-i-work" not in frontmatter or "description:" not in frontmatter:
-              print("SKILL.md frontmatter must define 'name: how-i-work' and 'description'.")
+          frontmatter = yaml.safe_load(skill_text.split("---", 2)[1])
+          if frontmatter.get("name") != "how-i-work" or not str(frontmatter.get("description", "")).strip():
+              print("SKILL.md frontmatter must define 'name: how-i-work' and a non-empty 'description'.")
               sys.exit(1)
 
-          print("Single-skill and required-files checks passed.")
+          agents_text = pathlib.Path("AGENTS.md").read_text(encoding="utf-8")
+          for target in ["GEMINI.md", "CLAUDE.md", ".clinerules"]:
+              if target not in agents_text:
+                  print(f"AGENTS.md must redirect to {target}")
+                  sys.exit(1)
+              if "AGENTS.md" not in pathlib.Path(target).read_text(encoding="utf-8"):
+                  print(f"{target} must reference AGENTS.md")
+                  sys.exit(1)
+
+          json.loads(pathlib.Path(".markdownlint.json").read_text(encoding="utf-8"))
+          for yml in [pathlib.Path(".coderabbit.yaml"), *pathlib.Path(".github").rglob("*.yml")]:
+              yaml.safe_load(yml.read_text(encoding="utf-8"))
+
+          print("Governance, single-skill, redirects, and YAML/JSON checks passed.")
           EOF
 
-      - name: Validate relative Markdown links
+      - name: Check LF line endings and Markdown links
         run: |
           python3 - <<'EOF'
           import pathlib, re, sys
 
-          link_re = re.compile(r'\[[^\]]+\]\(([^)#]+)(?:#[^)]+)?\)')
-          broken = []
+          crlf = []
+          for ext in ("*.md", "*.yml", "*.yaml", "*.json", "*.sh"):
+              for p in pathlib.Path(".").rglob(ext):
+                  if ".planning" in p.parts or ".git" in p.parts:
+                      continue
+                  if b"\r\n" in p.read_bytes():
+                      crlf.append(p.as_posix())
+          if crlf:
+              print(f"CRLF line endings found in: {crlf}")
+              sys.exit(1)
 
+          link_re = re.compile(r'\[([^\]]*)\]\(([^)#]*)(?:#[^)]+)?\)')
+          broken = []
+          empty = []
           for md in pathlib.Path(".").rglob("*.md"):
-              text = md.read_text(encoding="utf-8")
-              # Strip fenced code blocks before checking links
-              cleaned = re.sub(r'```[\s\S]*?```', '', text)
+              if ".planning" in md.parts:
+                  continue
+              cleaned = re.sub(r'```[\s\S]*?```', '', md.read_text(encoding="utf-8"))
               for match in link_re.finditer(cleaned):
-                  target = match.group(1).strip()
+                  target = match.group(2).strip()
+                  if not target:
+                      empty.append(f"{md.as_posix()} -> [{match.group(1)}]()")
+                      continue
                   if target.startswith(("http://", "https://", "mailto:")):
                       continue
                   resolved = (md.parent / target).resolve()
                   if not resolved.exists():
                       broken.append(f"{md.as_posix()} -> {target}")
 
-          if broken:
-              print("Broken relative Markdown links found:")
-              for b in broken:
-                  print(f"  - {b}")
+          if empty or broken:
+              if empty:
+                  print("Empty Markdown links:", empty)
+              if broken:
+                  print("Broken relative Markdown links:", broken)
               sys.exit(1)
 
-          print("All relative Markdown links are valid.")
+          print("LF line-ending and Markdown link checks passed.")
           EOF
+
+      - name: Lint Markdown
+        uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: |
+            **/*.md
+            !.planning/**
+            !.git/**
