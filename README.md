@@ -24,8 +24,8 @@ npx how-i-work@latest init
 # For every project on this machine
 npx how-i-work@latest init --global
 
-# Into ~/.claude/skills/ for Claude Code
-npx how-i-work@latest init --agent claude
+# Into ~/.claude/skills/ for Claude Code (global)
+npx how-i-work@latest init --agent claude --global
 
 # Also add AGENTS.md / CLAUDE.md / GEMINI.md / .clinerules (never overwrites existing files)
 npx how-i-work@latest init --entrypoints

@@ -24,9 +24,12 @@ npx how-i-work@latest init
 # For every project on this machine (user-global skills directory)
 npx how-i-work@latest init --global
 
-# Into a specific agent's skills directory
-npx how-i-work@latest init --agent claude      # ~/.claude/skills/how-i-work
-npx how-i-work@latest init --agent antigravity  # ~/.agents/skills/how-i-work (same as auto)
+# Into a specific agent's skills directory (global)
+npx how-i-work@latest init --agent claude --global      # ~/.claude/skills/how-i-work
+npx how-i-work@latest init --agent antigravity --global # ~/.agents/skills/how-i-work (same as auto)
+
+# Or into the current project's agent-specific directory
+npx how-i-work@latest init --agent claude               # ./.claude/skills/how-i-work
 
 # Target a project other than the current directory
 npx how-i-work@latest init path/to/your-project
@@ -34,7 +37,7 @@ npx how-i-work@latest init path/to/your-project
 
 ### Install the multi-agent entrypoints too
 
-By default only the skill is installed. Add `--entrypoints` to also place `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and `.clinerules` in the target repository:
+By default only the skill is installed. Add `--entrypoints` to also place an adoption-ready `AGENTS.md` (with core workflow gates and redirects, without `how-i-work`-maintainer commands like `npm test`) alongside `CLAUDE.md`, `GEMINI.md`, and `.clinerules` in the target repository:
 
 ```bash
 npx how-i-work@latest init --entrypoints

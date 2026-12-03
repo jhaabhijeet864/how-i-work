@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 
 import { collectInfo, doctor, install, update } from "../lib/install.js";
-import { REPO_URL, SKILL_REFERENCE_FILES, readPackage, refFor, resolveTarget } from "../lib/paths.js";
+import { rewriteLinks } from "../lib/links.js";
+import { main } from "../lib/cli.js";
+import { REPO_URL, SKILL_REFERENCE_FILES, packageRoot, readPackage, refFor, resolveTarget } from "../lib/paths.js";
 
 const version = readPackage().version;
 const ref = refFor(version);
@@ -89,6 +91,7 @@ describe("how-i-work installer", () => {
     const agents = readFileSync(join(project, "AGENTS.md"), "utf8");
     assert.ok(agents.includes("](CLAUDE.md)"), "CLAUDE.md link stays relative");
     assert.ok(agents.includes(`(${REPO_URL}/blob/${ref}/methodology/README.md)`), "missing target is pinned");
+    assert.equal(agents.includes("npm test"), false, "adoption AGENTS.md must not ship maintainer npm test instructions");
   });
 
   it("refuses entrypoints on a global install", () => {
@@ -139,6 +142,12 @@ describe("how-i-work installer", () => {
     const after = collectInfo({ cwd: project });
     assert.equal(after.installs[0].installed, true);
     assert.ok(after.installs[0].fileCount > 7);
+
+    install({ target: resolveTarget({ agent: "claude", cwd: project }) });
+    const withClaude = collectInfo({ cwd: project });
+    const projectClaude = withClaude.installs.find((entry) => entry.label === "project (claude)");
+    assert.ok(projectClaude, "project (claude) candidate must be included");
+    assert.equal(projectClaude.installed, true);
   });
 
   it("dry-run writes nothing", () => {
@@ -151,15 +160,54 @@ describe("how-i-work installer", () => {
   });
 
   it("never rewrites links inside fenced code blocks", () => {
+    const fencedOuter = [
+      "````markdown",
+      "```",
+      "[inner](../../../../examples/README.md)",
+      "```",
+      "[still-fenced](../../../../examples/README.md)",
+      "````",
+      "~~~markdown",
+      "[tilde-fenced](../../../../examples/README.md)",
+      "~~~",
+    ].join("\n");
+    const fixture = `# probe\n\n${fencedOuter}\n\nOutside: [examples/README.md](../../../../examples/README.md)\n`;
+
+    const result = rewriteLinks({
+      content: fixture,
+      sourceFile: join(packageRoot, ".agents", "skills", "how-i-work", "references", "verification.md"),
+      packageRoot,
+      targetFile: join(project, ".agents", "skills", "how-i-work", "references", "verification.md"),
+      repoUrl: REPO_URL,
+      ref,
+      willExist: () => false,
+    });
+
+    assert.ok(result.content.includes(fencedOuter), "fenced blocks must be preserved byte-identically");
+    assert.ok(
+      result.content.includes(`Outside: [examples/README.md](${REPO_URL}/blob/${ref}/examples/README.md)`),
+      "outside-fence link must be rewritten",
+    );
+    assert.equal(result.rewrites, 1);
+  });
+
+  it("CLI rejects unknown short options and honors --version before write commands", async () => {
+    assert.equal(await main(["-x"]), 1);
+
     const target = resolveTarget({ cwd: project });
     install({ target });
+    writeFileSync(join(target.skillDir, "SKILL.md"), "local edits", "utf8");
 
-    const dir = join(target.skillDir, "references");
-    mkdirSync(dir, { recursive: true });
-    const file = join(dir, "fence-probe.md");
-    writeFileSync(file, "# probe\n\n```markdown\n[examples/README.md](../../../../examples/README.md)\n```\n", "utf8");
+    assert.equal(await main(["update", project, "--version"]), 0);
+    assert.equal(readFileSync(join(target.skillDir, "SKILL.md"), "utf8"), "local edits");
 
-    const rewritten = readFileSync(file, "utf8");
-    assert.ok(rewritten.includes("](../../../../examples/README.md)"), "fenced example must be untouched");
+    const prevCwd = process.cwd();
+    process.chdir(project);
+    try {
+      assert.equal(await main(["init", "--", "-dash-dir"]), 0);
+      assert.ok(existsSync(join(project, "-dash-dir", ".agents", "skills", "how-i-work", "SKILL.md")));
+    } finally {
+      process.chdir(prevCwd);
+    }
   });
 });
