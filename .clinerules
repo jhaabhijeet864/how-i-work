@@ -1,0 +1,11 @@
+# .clinerules
+
+Read `AGENTS.md` first—it is the authoritative governance hub and file lookup map for this repository.
+
+## Core Non-Negotiable Gates
+
+- **Feature Branch & `main` Guard:** Check the active branch before acting; never push directly to `main` and never commit/push without explicit user permission in that exact turn.
+- **Open-Questions Stop Gate:** Never implement while open-ended questions remain unanswered in a plan artifact.
+- **Single-Skill Rule:** Keep `how-i-work` (`.agents/skills/how-i-work/SKILL.md`) as the only custom skill and `/how-i-work` as the only custom slash command.
+- **Zero Fabrication:** Never invent Abhijeet Jha's personal practices; preserve `[CONFIRMED]`, `[OBSERVED]`, `[INFERRED]`, and `[PROPOSED]` evidence tags.
+- **Two-Step Verification:** Verify automated checks and real end-to-end behavior before claiming any task is complete.

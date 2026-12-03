@@ -1,0 +1,14 @@
+# Allowlist for base64 and encoded-secret scans.
+# Never add real credentials, private keys, or live tokens here.
+
+# Local GSD planning & Git internals
+.planning/
+.git/
+
+# Documentation assets & external chart URLs
+https://api.star-history.com/svg
+https://www.star-history.com/
+
+# Sanitized examples and reusable starter templates (placeholders only)
+examples/
+templates/

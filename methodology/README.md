@@ -1,21 +1,29 @@
-# Methodology Architecture
+# Methodology Handbook
 
-This directory explains how Abhijeet Jha's engineering methodology is organized across **How I Work**.
+Welcome to the human-readable **How I Work** handbook. While the [how-i-work Agent Skill](../.agents/skills/how-i-work/SKILL.md) (`/how-i-work`) is packaged for AI coding agents, this directory explains the complete methodology for human engineers and team adopters.
 
-## Single-Skill, Progressive-Disclosure Design
+## Handbook Sections
 
-Instead of splitting into many small skills, **How I Work** uses **one primary skill** ([how-i-work](../.agents/skills/how-i-work/SKILL.md), invoked via `/how-i-work`) backed by seven focused reference files loaded only when relevant:
+- [Workflow Lifecycle](workflow-lifecycle.md) — End-to-end flow from full-scope prompt to planning, implementation, and PR delivery
+- [Rules & Gates](rules-and-gates.md) — Non-negotiable workflow gates, branching discipline, and context modes (Personal vs. OSS vs. Enterprise)
+- [Anti-Patterns](anti-patterns.md) — Explicit code, process, and "AI Slop" UI patterns this methodology rejects
 
-1. [Engineering Principles](../.agents/skills/how-i-work/references/engineering-principles.md) — Model-agnostic rigor, "lazy senior dev" minimalism, repo context sensitivity, Git/branch rules, and explicit anti-patterns.
-2. [Problem Solving](../.agents/skills/how-i-work/references/problem-solving.md) — Full-scope prompting, challenging missing requirements upfront, presenting options/downsides, and triggering research when uncertain.
-3. [Project Understanding](../.agents/skills/how-i-work/references/project-understanding.md) — Reading `AGENTS.md` as the master docs map, `GEMINI.md`/`CLAUDE.md`/`RULES.md`/`DESIGN.md`/`CONTRIBUTING.md`, and relaying a crisp summary.
-4. [Feature Development](../.agents/skills/how-i-work/references/feature-development.md) — `/plan` vs. GSD sizing, the Open-Questions Hard Gate, dependency approval, feature branches, and code review (`gsd-code-review`, `ponytail`, CodeRabbit).
-5. [Debugging](../.agents/skills/how-i-work/references/debugging.md) — GitHub-issue-first tracking, reproduction, logs + Chrome DevTools diagnostics, root-cause plan artifacts, and linked PRs.
-6. [UI Engineering](../.agents/skills/how-i-work/references/ui-engineering.md) — Mandatory `DESIGN.md` creation before UI code, anti-slop ban list, `modern-web-guidance`, and Chrome DevTools checks.
-7. [Verification](../.agents/skills/how-i-work/references/verification.md) — Mandatory Two-Step Verification (automated/DevTools gates + interactive end-to-end proof) and manual check handoff.
+## Skill References (Agent-Facing)
 
-## Evidence Traceability
+For the modular files loaded progressively by AI agents via `/how-i-work`, see:
 
-- Practices marked `[CONFIRMED]` come directly from Abhijeet Jha's workflow extraction interview.
-- Practices marked `[OBSERVED]` come from anonymized structural patterns in his real `AGENTS.md` and `DESIGN.md` files.
-- Deferred items (detailed case studies, automated skill evals) remain clearly separated in [examples/](../examples/README.md) and [evaluations/](../evaluations/README.md).
+- [Engineering Principles](../.agents/skills/how-i-work/references/engineering-principles.md)
+- [Problem Solving](../.agents/skills/how-i-work/references/problem-solving.md)
+- [Project Understanding](../.agents/skills/how-i-work/references/project-understanding.md)
+- [Feature Development](../.agents/skills/how-i-work/references/feature-development.md)
+- [Debugging](../.agents/skills/how-i-work/references/debugging.md)
+- [UI Engineering](../.agents/skills/how-i-work/references/ui-engineering.md)
+- [Verification](../.agents/skills/how-i-work/references/verification.md)
+
+## Evidence Classification Standard
+
+Every practice in this handbook is tracked with explicit evidence tags:
+
+- `[CONFIRMED]` — Explicitly stated by Abhijeet Jha during workflow extraction.
+- `[OBSERVED]` — Directly observed in real project `AGENTS.md` / `DESIGN.md` structures and tooling setups.
+- `[INFERRED]` / `[PROPOSED]` — Never promoted as personal methodology without explicit review and confirmation.

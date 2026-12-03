@@ -39,6 +39,7 @@ Central router for Abhijeet Jha's personal agentic engineering methodology. Work
 ## Step 3: When Implementation Must NOT Begin
 
 Stop and ask the user if:
+
 - Open-ended questions in the plan artifact are still unanswered.
 - Multiple valid implementation paths exist with meaningful trade-offs.
 - A UI task is requested and no `DESIGN.md` exists yet (create `DESIGN.md` with tokens + anti-slop rules and confirm design samples first).

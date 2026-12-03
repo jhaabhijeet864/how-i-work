@@ -17,3 +17,28 @@ Instructions for AI agents maintaining or contributing to `how-i-work`.
 
 - Keep `SKILL.md` concise as a central router; place detailed methodology in `.agents/skills/how-i-work/references/*.md`.
 - Update [CHANGELOG.md](CHANGELOG.md) when meaningful changes are made.
+
+## Model / Runtime Redirect
+
+Read this file first for shared governance. Then read your model/runtime-specific file for tailored reasoning, tooling, and workflow cues:
+
+| Model / Runtime | Dedicated Entrypoint | Focus |
+| :--- | :--- | :--- |
+| **Claude / Claude Code** | [CLAUDE.md](CLAUDE.md) | Thinking-first & downside analysis, Open-Questions stop gate, progressive reference loading |
+| **Antigravity / Gemini** | [GEMINI.md](GEMINI.md) | `/plan` vs. GSD routing, `chrome-devtools-mcp` & `modern-web-guidance`, single-IDE preference, exclusions |
+| **Cline / IDE Agents** | [.clinerules](.clinerules) | Slim gate wrapper redirecting to `AGENTS.md` |
+
+## "Where Does X Live?" Quick Lookup
+
+| If you are looking for... | Go to this exact path: |
+| :--- | :--- |
+| **Primary Agent Skill (`/how-i-work`)** | [.agents/skills/how-i-work/SKILL.md](.agents/skills/how-i-work/SKILL.md) |
+| **Skill reference modules** | `.agents/skills/how-i-work/references/*.md` |
+| **Human-readable methodology handbook** | [methodology/README.md](methodology/README.md) |
+| **Adoption & Antigravity / GSD guides** | [docs/adoption-guide.md](docs/adoption-guide.md), [docs/integrations/antigravity.md](docs/integrations/antigravity.md), [docs/integrations/gsd-core.md](docs/integrations/gsd-core.md) |
+| **Sanitized real examples** | [examples/README.md](examples/README.md) |
+| **Starter templates & extraction records** | [templates/workflow-extraction-record.md](templates/workflow-extraction-record.md), [templates/agents-md-template.md](templates/agents-md-template.md), [templates/design-md-template.md](templates/design-md-template.md) |
+| **Behavioral gate evaluations** | [evaluations/README.md](evaluations/README.md) |
+| **CI, release & CodeRabbit configs** | [.github/workflows/ci.yml](.github/workflows/ci.yml), [.github/workflows/release.yml](.github/workflows/release.yml), [.coderabbit.yaml](.coderabbit.yaml) |
+| **Living context, versioning & testing** | [CONTEXT.md](CONTEXT.md), [VERSIONING.md](VERSIONING.md), [TESTING_STANDARDS.md](TESTING_STANDARDS.md) |
+| **License & repo hygiene configs** | [LICENSE](LICENSE), [.editorconfig](.editorconfig), [.gitattributes](.gitattributes), [.base64scanignore](.base64scanignore), [.markdownlint.json](.markdownlint.json) |

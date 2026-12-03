@@ -1,9 +1,15 @@
 # Examples
 
-This directory is reserved for real-world, non-confidential examples of **How I Work** applied to actual software engineering tasks.
+Real, anonymized patterns and workflow walkthroughs demonstrating **How I Work** in practice.
 
-## Status
+> **Confidentiality Rule:** All examples derived from real projects are strictly sanitized—no proprietary project names, internal URLs, or confidential product logic are included.
 
-`DEFERRED / AWAITING WORKFLOW EXTRACTION`
+## Available Examples
 
-During the initial workflow extraction, structural patterns from real `AGENTS.md` and `DESIGN.md` files were incorporated into the core methodology references (without exposing confidential project details). Full narrative case studies—covering a bug investigation, a feature build, a UI task, and an agent-correction walkthrough—will be added in a future version using [templates/workflow-extraction-record.md](../templates/workflow-extraction-record.md).
+- [AGENTS.md Master Map Pattern](agents-md-map-pattern.md) `[OBSERVED]` — How `AGENTS.md` is structured as an authoritative ruleset, subsystem lookup table, scope guard, and ordered validation gate.
+- [DESIGN.md Anti-Slop Pattern](design-md-anti-slop-pattern.md) `[OBSERVED]` — How `DESIGN.md` bans AI-slop defaults and pins concrete design tokens, copy freezes, and layout rules.
+- [Plan Artifact & Open-Questions Gate Walkthrough](plan-open-questions-gate.md) `[CONFIRMED]` — How `/plan`, open questions, feature branching, and Two-Step Verification work together on a bug or feature task.
+
+## Future Additions
+
+Additional narrative post-mortems from future development sessions can be recorded using [templates/workflow-extraction-record.md](../templates/workflow-extraction-record.md).

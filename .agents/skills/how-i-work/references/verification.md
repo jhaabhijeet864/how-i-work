@@ -22,6 +22,7 @@ Never stop at green CI/CD or passing unit test files—hundreds of green tests c
    - The user should never have to return with screenshots of dead buttons or broken interactions `[CONFIRMED]`.
 
 ### Manual Check Handoff & Review Readiness `[CONFIRMED]`
+
 - Prioritize user manual verification for runtime/UI changes by providing exact localhost/terminal run commands `[CONFIRMED]`.
 - Report file counts and changed files clearly on handoff so the user can review scope before PR/push `[CONFIRMED]`.
 - Never claim a feature is built or working without observed evidence from both Step 1 and Step 2 `[CONFIRMED]`.
