@@ -31,6 +31,7 @@ It serves two audiences:
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution workflow and PR guidelines
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Community standards and conduct expectations
 - [SECURITY.md](SECURITY.md) — Security and confidential-exposure reporting policy
+- [LICENSE](LICENSE) — MIT License
 - [CHANGELOG.md](CHANGELOG.md) — Version history and notable changes
 - [methodology/README.md](methodology/README.md) — Methodology architecture and index
 - [.agents/skills/how-i-work/SKILL.md](.agents/skills/how-i-work/SKILL.md) — Primary `how-i-work` Agent Skill (`/how-i-work`)
@@ -43,3 +44,13 @@ It serves two audiences:
 - [templates/design-md-template.md](templates/design-md-template.md) — Starter `DESIGN.md` anti-slop template
 - [examples/README.md](examples/README.md) — Sanitized structural patterns and workflow walkthroughs
 - [evaluations/README.md](evaluations/README.md) — Behavioral gate evaluation scenarios
+
+## Star History
+
+<a href="https://www.star-history.com/#jhaabhijeet864/how-i-work&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=jhaabhijeet864/how-i-work&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=jhaabhijeet864/how-i-work&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=jhaabhijeet864/how-i-work&type=Date" />
+  </picture>
+</a>

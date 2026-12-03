@@ -1,0 +1,14 @@
+# GSD local planning state (kept local-only, never committed)
+.planning/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Local environment & logs
+.env
+.env.*
+*.log

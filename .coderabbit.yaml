@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+language: "en-US"
+early_access: false
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  review_status: true
+  collapse_walkthrough: false
+
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+    base_branches:
+      - "main"
+
+  path_instructions:
+    - path: "**/*.md"
+      instructions: |
+        Enforce AGENTS.md governance rules:
+        1. Never invent or fabricate Abhijeet Jha's personal engineering practices.
+        2. Preserve evidence classification tags ([CONFIRMED], [OBSERVED], [INFERRED], [PROPOSED]).
+        3. Verify all relative Markdown links resolve to existing files.
+        4. Ensure no confidential project names, URLs, or credentials are exposed.
+
+    - path: ".agents/skills/**"
+      instructions: |
+        Enforce the Single-Skill Rule:
+        1. Keep how-i-work (.agents/skills/how-i-work/SKILL.md) as the only custom Agent Skill and /how-i-work as the only custom slash command.
+        2. Confirm SKILL.md maintains valid YAML frontmatter (name: how-i-work, description) and progressive disclosure to references/*.md.
+
+    - path: ".github/**"
+      instructions: |
+        Check workflow YAML syntax, least-privilege permissions, and ensure CI continues validating required governance files, single-skill rules, and Markdown links.
