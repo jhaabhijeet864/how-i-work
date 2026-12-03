@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-repo:
+    name: Validate Skill & Documentation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required files and single-skill rule
+        run: |
+          python3 - <<'EOF'
+          import pathlib, sys
+
+          required = [
+              "README.md",
+              "AGENTS.md",
+              "CHANGELOG.md",
+              "CONTRIBUTING.md",
+              "CODE_OF_CONDUCT.md",
+              "SECURITY.md",
+              "methodology/README.md",
+              ".agents/skills/how-i-work/SKILL.md",
+          ]
+          missing = [p for p in required if not pathlib.Path(p).is_file()]
+          if missing:
+              print(f"Missing required files: {missing}")
+              sys.exit(1)
+
+          skills = list(pathlib.Path(".").rglob("SKILL.md"))
+          if len(skills) != 1 or skills[0].as_posix() != ".agents/skills/how-i-work/SKILL.md":
+              print(f"Expected exactly 1 SKILL.md at .agents/skills/how-i-work/SKILL.md, found: {[s.as_posix() for s in skills]}")
+              sys.exit(1)
+
+          skill_text = skills[0].read_text(encoding="utf-8")
+          if not (skill_text.startswith("---\n") or skill_text.startswith("---\r\n")):
+              print("SKILL.md is missing YAML frontmatter.")
+              sys.exit(1)
+          frontmatter = skill_text.split("---", 2)[1]
+          if "name: how-i-work" not in frontmatter or "description:" not in frontmatter:
+              print("SKILL.md frontmatter must define 'name: how-i-work' and 'description'.")
+              sys.exit(1)
+
+          print("Single-skill and required-files checks passed.")
+          EOF
+
+      - name: Validate relative Markdown links
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re, sys
+
+          link_re = re.compile(r'\[[^\]]+\]\(([^)#]+)(?:#[^)]+)?\)')
+          broken = []
+
+          for md in pathlib.Path(".").rglob("*.md"):
+              text = md.read_text(encoding="utf-8")
+              # Strip fenced code blocks before checking links
+              cleaned = re.sub(r'```[\s\S]*?```', '', text)
+              for match in link_re.finditer(cleaned):
+                  target = match.group(1).strip()
+                  if target.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  resolved = (md.parent / target).resolve()
+                  if not resolved.exists():
+                      broken.append(f"{md.as_posix()} -> {target}")
+
+          if broken:
+              print("Broken relative Markdown links found:")
+              for b in broken:
+                  print(f"  - {b}")
+              sys.exit(1)
+
+          print("All relative Markdown links are valid.")
+          EOF

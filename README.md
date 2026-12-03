@@ -20,14 +20,17 @@ It serves two audiences:
 - **Anti-Slop UI Discipline:** Requires `DESIGN.md` before UI code (banning purple gradients, mesh backgrounds, pill badges, and placeholder slop), backed by `modern-web-guidance` and Chrome DevTools.
 - **Two-Step Verification:** Automated checks (`typecheck`/`lint`/`tests`/`build`) are never enough—every interactive button, slider, and output must be verified end-to-end before handoff.
 
-## Current Maturity & Limitations
+## Current Maturity & Scope
 
-- **Populated:** Core engineering principles, problem solving, repository investigation, planning gates, feature development, bug investigation, UI engineering, two-step verification, and Antigravity/GSD integration.
-- **Deferred (v2+):** Detailed narrative case studies in [examples/README.md](examples/README.md), automated skill checks in [evaluations/README.md](evaluations/README.md), and an expanded anti-slop catalog.
+- **Populated:** Core engineering principles, problem solving, repository investigation, planning gates, feature development, bug investigation, UI engineering, two-step verification, Antigravity/GSD integration, sanitized structural examples ([examples/](examples/README.md)), behavioral evaluations ([evaluations/](evaluations/README.md)), and starter templates ([templates/](templates/workflow-extraction-record.md)).
+- **Future Versions (v2+):** Expanded anti-slop catalog and additional narrative post-mortems from future sessions.
 
 ## Repository Navigation
 
 - [AGENTS.md](AGENTS.md) — Governance rules for AI agents maintaining this repository
+- [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution workflow and PR guidelines
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Community standards and conduct expectations
+- [SECURITY.md](SECURITY.md) — Security and confidential-exposure reporting policy
 - [CHANGELOG.md](CHANGELOG.md) — Version history and notable changes
 - [methodology/README.md](methodology/README.md) — Methodology architecture and index
 - [.agents/skills/how-i-work/SKILL.md](.agents/skills/how-i-work/SKILL.md) — Primary `how-i-work` Agent Skill (`/how-i-work`)
@@ -36,5 +39,7 @@ It serves two audiences:
 - [docs/integrations/antigravity.md](docs/integrations/antigravity.md) — Antigravity workflow (`/plan`, `GEMINI.md`, DevTools, exclusions)
 - [docs/integrations/gsd-core.md](docs/integrations/gsd-core.md) — Optional GSD Core integration
 - [templates/workflow-extraction-record.md](templates/workflow-extraction-record.md) — Template for recording future workflow observations
-- [examples/README.md](examples/README.md) — Real-world examples (deferred)
-- [evaluations/README.md](evaluations/README.md) — Evaluation checks (deferred)
+- [templates/agents-md-template.md](templates/agents-md-template.md) — Starter `AGENTS.md` map and ruleset template
+- [templates/design-md-template.md](templates/design-md-template.md) — Starter `DESIGN.md` anti-slop template
+- [examples/README.md](examples/README.md) — Sanitized structural patterns and workflow walkthroughs
+- [evaluations/README.md](evaluations/README.md) — Behavioral gate evaluation scenarios

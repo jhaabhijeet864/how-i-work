@@ -14,3 +14,12 @@ All notable changes to this repository will be documented in this file.
   - Mandatory `DESIGN.md` creation and anti-slop UI standards.
   - Two-Step Verification (automated/DevTools checks + interactive end-to-end proof).
   - Updated Antigravity and GSD Core integration guides.
+- Added `.github/` automation and community templates:
+  - CI validation workflow (`.github/workflows/ci.yml`) checking required files, single-skill rule, `SKILL.md` YAML frontmatter, and relative Markdown link integrity.
+  - Automated release workflow (`.github/workflows/release.yml`) and release notes configuration (`.github/release.yml`).
+  - Pull request template (`.github/PULL_REQUEST_TEMPLATE.md`).
+- Added open-source governance Markdown files: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, and `SECURITY.md`.
+- Populated human-readable handbook docs under `methodology/` (`workflow-lifecycle.md`, `rules-and-gates.md`, `anti-patterns.md`).
+- Populated sanitized structural examples under `examples/` (`agents-md-map-pattern.md`, `design-md-anti-slop-pattern.md`, `plan-open-questions-gate.md`).
+- Populated behavioral evaluation suite under `evaluations/behavioral-checks.md`.
+- Added starter templates (`templates/agents-md-template.md`, `templates/design-md-template.md`).
