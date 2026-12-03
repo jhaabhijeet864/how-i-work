@@ -1,0 +1,19 @@
+# AGENTS.md
+
+Instructions for AI agents maintaining or contributing to `how-i-work`.
+
+## Core Governance Rules
+
+1. **Preserve Existing Content:** Never overwrite or delete existing documented practices, examples, or notes without explicit instruction.
+2. **Never Invent Personal Practices:** Do not fabricate Abhijeet Jha's personal methodologies, preferences, or examples. Any unextracted or deferred area must remain clearly marked as awaiting workflow extraction.
+3. **Separate Observed Behavior from Hypotheses:** Maintain evidence classification (`[CONFIRMED]`, `[OBSERVED]`, `[INFERRED]`, `[PROPOSED]`). Never present inferred or proposed ideas as established personal methodology.
+4. **Require Evidence Before Promotion:** Use [templates/workflow-extraction-record.md](templates/workflow-extraction-record.md) and explicit human review before promoting any new practice into finalized methodology docs.
+5. **Preserve Scope & Single-Skill Rule:** Keep `how-i-work` as the **only** custom skill (`.agents/skills/how-i-work/`) and `/how-i-work` as the **only** custom slash command. Do not create separate skills for debugging, UI, or other disciplines.
+6. **Avoid Unnecessary Abstractions & Files:** Keep the repository small, intentional, and focused on documentation and the skill. Do not add scripts, packages, apps, hooks, MCP servers, or plugin manifests unless explicitly requested.
+7. **Maintain Formatting & Relative Links:** Keep Markdown formatting consistent and ensure all relative Markdown links resolve cleanly.
+8. **Git Discipline:** Never commit or push automatically without explicit user permission in that exact turn. Check the branch before major actions and never push directly to `main`.
+
+## Maintenance Guidelines
+
+- Keep `SKILL.md` concise as a central router; place detailed methodology in `.agents/skills/how-i-work/references/*.md`.
+- Update [CHANGELOG.md](CHANGELOG.md) when meaningful changes are made.
